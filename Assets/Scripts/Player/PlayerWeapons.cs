@@ -95,7 +95,7 @@ public class PlayerWeapons : MonoBehaviour
 
     void EvaluateHealthStats()
     {
-        float maxHp = EvaluateItemsStat(_player.PlayerStats.maxHp, (pls, stat) => stat + pls.maxHealth);
+        float maxHp = EvaluateItemsStat(_player.PlayerStats.maxHp, (pls, stat) => stat * (1 + pls.maxHealth));
         float hpRegen = EvaluateItemsStat(_player.PlayerStats.hpRegen, (pls, stat) => stat + pls.healthRegen);
         _player.SetHealthStats(maxHp, hpRegen);
     }

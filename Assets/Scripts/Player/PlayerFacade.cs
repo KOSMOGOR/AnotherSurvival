@@ -33,9 +33,9 @@ public class PlayerFacade : MonoBehaviour
         else PlayerWeapons.UpgradeItem(item);
     }
 
-    public float EvaluateDamage(BaseWeapon weapon) => PlayerWeapons.EvaluateFullStat(weapon.WeaponConfig, wc => wc.DamageBase, (lc, stat) => stat + lc.DamageDelta, (pls, stat) => stat + pls.damage);
-    public float EvaluateReload(BaseWeapon weapon) => PlayerWeapons.EvaluateFullStat(weapon.WeaponConfig, wc => wc.ReloadBase, (lc, stat) => stat + lc.ReloadDelta, (pls, stat) => stat + pls.reload);
-    public float EvaluateArea(BaseWeapon weapon) => PlayerWeapons.EvaluateFullStat(weapon.WeaponConfig, wc => wc.AreaBase, (lc, stat) => stat + lc.AreaDelta, (pls, stat) => stat + pls.area);
-    public float EvaluateAngle(BaseWeapon weapon) => PlayerWeapons.EvaluateFullStat(weapon.WeaponConfig, wc => wc.AngleBase, (lc, stat) => stat + lc.AngleDelta, (pls, stat) => stat + pls.angle);
+    public float EvaluateDamage(BaseWeapon weapon) => PlayerWeapons.EvaluateFullStat(weapon.WeaponConfig, wc => wc.DamageBase, (lc, stat) => stat + lc.DamageDelta, (pls, stat) => stat * (1 + pls.damage));
+    public float EvaluateReload(BaseWeapon weapon) => PlayerWeapons.EvaluateFullStat(weapon.WeaponConfig, wc => wc.ReloadBase, (lc, stat) => stat + lc.ReloadDelta, (pls, stat) => stat * (1 + pls.reload));
+    public float EvaluateArea(BaseWeapon weapon) => PlayerWeapons.EvaluateFullStat(weapon.WeaponConfig, wc => wc.AreaBase, (lc, stat) => stat + lc.AreaDelta, (pls, stat) => stat * (1 + pls.area));
+    public float EvaluateAngle(BaseWeapon weapon) => PlayerWeapons.EvaluateFullStat(weapon.WeaponConfig, wc => wc.AngleBase, (lc, stat) => stat + lc.AngleDelta, (pls, stat) => stat * (1 + pls.angle));
     public float EvaluateAdditionalStat(BaseWeapon weapon, string statName) => PlayerWeapons.EvaluateFullStat(weapon.WeaponConfig, wc => wc.AdditionalStats.GetValueOrDefault(statName, 0f), (lc, stat) => stat + lc.AdditionalStats.GetValueOrDefault(statName, 0f), null);
 }

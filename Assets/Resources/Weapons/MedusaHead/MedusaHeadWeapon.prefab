@@ -97,3 +97,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ddd700ff11023c244b9ddd321c6abda6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZoneAttackPatter
+  layerMask:
+    serializedVersion: 2
+    m_Bits: 64
+  effectsToApply:
+  - rid: 8085960826156220715
+  references:
+    version: 2
+    RefIds:
+    - rid: 8085960826156220715
+      type: {class: SlowEnemyEffect, ns: , asm: Assembly-CSharp}
+      data: 

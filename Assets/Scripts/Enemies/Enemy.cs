@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using Zenject;
 
@@ -21,6 +23,7 @@ public class Enemy : MonoBehaviour, IEnemy
     [field: SerializeField] public float MaxHp { get; private set; } = 20f;
     [field: SerializeField] public float Hp { get; private set; }
     public bool IsTooLongOutOfZone => outOfZone >= canBeOutOfZone;
+    List<EnemyEffect> enemyEffects = new();
 
     [Inject]
     public void Contstruct(EnemySettings settings)
@@ -36,23 +39,23 @@ public class Enemy : MonoBehaviour, IEnemy
 
     void FixedUpdate()
     {
-        CheckEnemyInZone();
-        Move();
+        UpdateEffects(Time.fixedDeltaTime);
+        CheckEnemyInZone(Time.fixedDeltaTime);
+        Move(Time.fixedDeltaTime);
     }
 
-    void CheckEnemyInZone()
+    void CheckEnemyInZone(float deltaTime)
     {
-        if (!_enemyGoodZone.IsInZone(transform.position)) outOfZone += Time.fixedDeltaTime;
+        if (!_enemyGoodZone.IsInZone(transform.position)) outOfZone += deltaTime;
         else outOfZone = 0f;
     }
 
-    void Move()
+    void Move(float deltaTime)
     {
-        Vector2 target = _enemyTargetGetter.GetTarget();
-        Vector2 toTarget = target - (Vector2)transform.position;
-        float maxSpeedDt = _settings.speed * Time.fixedDeltaTime;
-        if (toTarget.magnitude > maxSpeedDt) toTarget = toTarget.WithLength(maxSpeedDt);
-        _rb.linearVelocity = toTarget / Time.fixedDeltaTime;
+        Vector2 toTarget = _enemyTargetGetter.GetTarget() - (Vector2)transform.position;
+        float maxSpeedDt = EvaluateSpeed(_settings.speed) * deltaTime;
+        Vector2 velocity = (toTarget.magnitude > maxSpeedDt ? toTarget.WithLength(maxSpeedDt) : toTarget) / deltaTime;
+        _rb.linearVelocity = EvaluateVelocity(velocity);
     }
 
     public void TakeDamage(float damage)
@@ -61,6 +64,8 @@ public class Enemy : MonoBehaviour, IEnemy
         OnTakeDamage?.Invoke(this, damage);
         if (Hp <= 0) Die();
     }
+
+    public void AddEffect(EnemyEffect enemyEffect) => enemyEffects.Add(enemyEffect);
 
     public void Die()
     {
@@ -72,6 +77,16 @@ public class Enemy : MonoBehaviour, IEnemy
     {
         Destroy(gameObject);
     }
+
+    void UpdateEffects(float deltaTime)
+    {
+        foreach (EnemyEffect enemyEffect in enemyEffects)
+            enemyEffect.Update(deltaTime);
+        enemyEffects = enemyEffects.Where(ee => !ee.IsExpired()).ToList();
+    }
+
+    float EvaluateSpeed(float baseSpeed) => enemyEffects.Aggregate(baseSpeed, (speed, effect) => effect.EvaluateSpeed(speed));
+    Vector2 EvaluateVelocity(Vector2 baseVelocity) => enemyEffects.Aggregate(baseVelocity, (velocity, effect) => effect.EvaluateVelocity(velocity));
 
     [Serializable]
     public class EnemySettings

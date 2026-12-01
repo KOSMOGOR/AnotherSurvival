@@ -25,6 +25,9 @@ public class GameplayInstaller : MonoInstaller
         Container.BindInstance(enemySettings).AsSingle();
         Container.Bind<EnemyGoodZone>().AsSingle();
         Container.Bind<EnemyTargetGetter>().AsSingle();
+    
+        Container.Bind<IEnemy>().FromComponentInParents().WhenInjectedInto<EnemyPresenter>();
+
         Container.Bind<EnemySpawner>().FromComponentInHierarchy().AsSingle();
         Container.BindFactory<Enemy, Enemy.Factory>().FromComponentInNewPrefab(enemyPrefab);
 

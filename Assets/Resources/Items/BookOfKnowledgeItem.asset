@@ -22,7 +22,7 @@ MonoBehaviour:
     reload: 0
     area: 0
     angle: 0
-    xp: 10
+    xp: 0.1
   <DeltaStats>k__BackingField:
     maxHealth: 0
     healthRegen: 0
@@ -30,4 +30,4 @@ MonoBehaviour:
     reload: 0
     area: 0
     angle: 0
-    xp: 5
+    xp: 0.05

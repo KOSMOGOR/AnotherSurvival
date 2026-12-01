@@ -11,6 +11,7 @@ public class BaseProjectile : MonoBehaviour, IProjectile
     [field: SerializeField] public float Speed { get; private set; } = 2f;
     [field: SerializeField] public int Penetration { get; private set; } = 1;
     [SerializeField] bool fixedSize = false;
+    [SerializeReference, SubclassSelector] List<EnemyEffect> effectsToApply = new();
 
     public Vector2 Position
     {
@@ -72,7 +73,11 @@ public class BaseProjectile : MonoBehaviour, IProjectile
         }
     }
 
-    protected virtual void AffectEnemy(IEnemy enemy) => enemy.TakeDamage(_projectileParams.damage);
+    protected virtual void AffectEnemy(IEnemy enemy)
+    {
+        enemy.TakeDamage(_projectileParams.damage);
+        effectsToApply.ApplyEffects(enemy, _projectileParams);
+    }
 
     public void Remove()
     {
