@@ -43,7 +43,7 @@ Rigidbody2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5504075299318296535}
-  m_BodyType: 0
+  m_BodyType: 1
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
@@ -61,7 +61,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!58 &2469238440588610626
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -110,8 +110,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b257520be32042b44a0a694fa5546ab2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::XpItem
-  <XpValue>k__BackingField: 20
+  <ShouldBePulled>k__BackingField: 1
   <PullSpeed>k__BackingField: 5
+  <PullAcceleration>k__BackingField: 7
+  <BaseXp>k__BackingField: 10
+  <XpPerMinute>k__BackingField: 1
 --- !u!1 &8381820064863834660
 GameObject:
   m_ObjectHideFlags: 0

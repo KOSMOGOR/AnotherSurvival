@@ -5,25 +5,49 @@ using Zenject;
 public class EnemySpawner : MonoBehaviour
 {
     [SerializeField] int maxEnemies = 10;
-    [SerializeField] Timer enemySpawn = new(0.3f, false);
     [SerializeField] float enemySpawnIndent = 1f;
 
     readonly List<IEnemy> enemies = new();
     bool isRunning = false;
+    public float TimePassed { get; private set; } = 0f;
+    readonly Timer spawnCooldown = new();
+    EnemyWaveConfig.Wave currentWave;
 
     [Inject] readonly Enemy.Factory _enemyFactory;
     [Inject] readonly GameCamera _gameCamera;
+    [Inject] readonly EnemyWaveConfig _enemyWaveConfig;
+
+    void Start()
+    {
+        UpdateCurrentWave();
+    }
 
     void Update()
     {
         if (!isRunning) return;
-        enemySpawn.Update(Time.deltaTime);
-        if (enemies.Count < maxEnemies && enemySpawn.IsCompleteAndReset()) SpawnEnemy();
+        TimePassed += Time.deltaTime;
+        spawnCooldown.Update(Time.deltaTime);
+        if (enemies.Count < maxEnemies && spawnCooldown.IsCompleteAndReset())
+        {
+            SpawnEnemies(currentWave.SpawnCount);
+            UpdateCurrentWave();
+        }
     }
 
-    void SpawnEnemy()
+    void UpdateCurrentWave()
     {
-        Enemy enemy = _enemyFactory.Create();
+        currentWave = _enemyWaveConfig.GetCurrentWave(TimePassed);
+        spawnCooldown.SetMaxTime(currentWave.SpawnCooldown);
+    }
+
+    void SpawnEnemies(int count)
+    {
+        for (int i = 0; i < count; i++) SpawnEnemy(currentWave.EnemyPrefabs.RandomSelect());
+    }
+
+    void SpawnEnemy(Enemy enemyPrefab)
+    {
+        Enemy enemy = _enemyFactory.Create(enemyPrefab, TimePassed);
         enemy.transform.position = GetRandomEnemyPosition();
 
         enemy.OnDeath += OnEnemyDeath;

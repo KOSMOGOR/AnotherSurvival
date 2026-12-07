@@ -2,38 +2,16 @@ using UnityEngine;
 using Zenject;
 
 [RequireComponent(typeof(Rigidbody2D))]
-public class XpItem : MonoBehaviour
+public class XpItem : GroudItem
 {
-    [field: SerializeField] public float XpValue { get; private set; } = 20f;
-    [field: SerializeField] public float PullSpeed { get; private set; } = 5f;
+    [field: SerializeField] public float BaseXp { get; private set; } = 10f;
+    [field: SerializeField] public float XpPerMinute { get; private set; } = 1f;
 
-    Rigidbody2D _rb;
+    [Inject] readonly float _gameTime;
 
-    Transform _pullsTo;
+    protected override void OnPlayerContact(Player player) => player.AddXp(EvaluateXp());
 
-    void Awake()
-    {
-        _rb = GetComponent<Rigidbody2D>();
-    }
+    float EvaluateXp() => BaseXp + _gameTime * XpPerMinute / 60f;
 
-    void FixedUpdate()
-    {
-        _rb.linearVelocity = _pullsTo
-            ? (_pullsTo.position - transform.position).WithLength(PullSpeed)
-            : Vector2.zero;
-
-    }
-
-    void OnTriggerEnter2D(Collider2D collider)
-    {
-        if (collider.TryGetComponent(out Player player))
-        {
-            player.AddXp(XpValue);
-            Destroy(gameObject);
-        }
-    }
-
-    public void SetPullsTo(Transform pullsTo) => _pullsTo = pullsTo;
-
-    public class Factory : PlaceholderFactory<XpItem> {}
+    public class Factory : PlaceholderFactory<float, XpItem> {}
 }

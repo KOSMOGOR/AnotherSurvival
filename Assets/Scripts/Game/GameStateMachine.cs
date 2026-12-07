@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
+using UnityEngine.SceneManagement;
 using Zenject;
 
 public class GameStateMachine : IGameStateMachine, IInitializable, ITickable
@@ -26,12 +27,22 @@ public class GameStateMachine : IGameStateMachine, IInitializable, ITickable
         };
     }
 
-    public void Initialize() => Enter<MainMenuState>().Forget();
+    public void Initialize()
+    {
+#if UNITY_EDITOR
+        if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == GetState<GameplayState>().SceneName)
+            Enter<GameplayState>().Forget();
+#else
+        Enter<MainMenuState>().Forget();
+#endif
+    }
 
     public void Tick()
     {
         Current?.OnUpdate();
     }
+
+    TState GetState<TState>() where TState : class, IGameState => _states[typeof(TState)] as TState;
 
     public async UniTaskVoid Enter<TState>() where TState : class, IGameState
     {
@@ -44,8 +55,8 @@ public class GameStateMachine : IGameStateMachine, IInitializable, ITickable
     async UniTask EnterInternal<TState>() where TState : class, IGameState
     {
         Current?.OnExit();
-        Current = _states[typeof(TState)];
-        await Current.EnterAsync();
+        Current = GetState<TState>();
+        if (SceneManager.GetActiveScene().name != Current.SceneName) await Current.EnterAsync();
         Current.OnEnter();
     }
 }

@@ -4,7 +4,7 @@ using Zenject;
 public class GameplayInstaller : MonoInstaller
 {
     [SerializeField] Enemy.EnemySettings enemySettings;
-    [SerializeField] Enemy enemyPrefab;
+    // [SerializeField] Enemy enemyPrefab;
     [SerializeField] XpItem xpItemPrefab;
 
     public override void InstallBindings()
@@ -23,14 +23,15 @@ public class GameplayInstaller : MonoInstaller
     void InstallEnemies()
     {
         Container.BindInstance(enemySettings).AsSingle();
+        Container.Bind<EnemyWaveConfig>().FromNewScriptableObjectResource("EnemyWaveConfig").AsSingle();
         Container.Bind<EnemyGoodZone>().AsSingle();
         Container.Bind<EnemyTargetGetter>().AsSingle();
     
         Container.Bind<IEnemy>().FromComponentInParents().WhenInjectedInto<EnemyPresenter>();
 
         Container.Bind<EnemySpawner>().FromComponentInHierarchy().AsSingle();
-        Container.BindFactory<Enemy, Enemy.Factory>().FromComponentInNewPrefab(enemyPrefab);
+        Container.BindFactory<Enemy, float, Enemy, Enemy.Factory>().FromMethod((container, enemyPrefab, gameTime) => container.InstantiatePrefabForComponent<Enemy>(enemyPrefab, new object[] { gameTime }));
 
-        Container.BindFactory<XpItem, XpItem.Factory>().FromComponentInNewPrefab(xpItemPrefab);
+        Container.BindFactory<float, XpItem, XpItem.Factory>().FromComponentInNewPrefab(xpItemPrefab);
     }
 }

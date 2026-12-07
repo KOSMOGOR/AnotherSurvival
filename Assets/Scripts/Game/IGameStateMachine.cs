@@ -10,6 +10,8 @@ public interface IGameState
 {
     UniTask EnterAsync();
 
+    public string SceneName { get; }
+
     void OnEnter();
     void OnExit();
     void OnUpdate();

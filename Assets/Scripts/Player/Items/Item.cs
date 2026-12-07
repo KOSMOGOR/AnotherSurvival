@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "Item", menuName = "AnotherSurvival/Item", order = -100)]
+[CreateAssetMenu(fileName = "Item", menuName = "AnotherSurvival/Item", order = -200)]
 public class Item : ScriptableObject
 {
     [field: SerializeField] public string ItemName { get; private set; }

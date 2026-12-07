@@ -7,7 +7,7 @@ public class GameplayState : BaseGameState
 
     [Inject] readonly InputManager _inputManager;
 
-    protected override string SceneName => gameplayStateInfo.sceneName;
+    public override string SceneName => gameplayStateInfo.sceneName;
 
     public override void OnEnter()
     {

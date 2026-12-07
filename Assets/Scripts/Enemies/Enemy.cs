@@ -12,6 +12,8 @@ public class Enemy : MonoBehaviour, IEnemy
     EnemySettings _settings;
     [Inject] readonly EnemyGoodZone _enemyGoodZone;
     [Inject] readonly EnemyTargetGetter _enemyTargetGetter;
+    [Inject] readonly XpItem.Factory _xpItemFactory;
+    [Inject] readonly float _gameTime;
     Rigidbody2D _rb;
 
     float outOfZone = 0f;
@@ -69,6 +71,8 @@ public class Enemy : MonoBehaviour, IEnemy
 
     public void Die()
     {
+        XpItem xpItem = _xpItemFactory.Create(_gameTime);
+        xpItem.transform.position = transform.position;
         OnDeath?.Invoke(this);
         Remove();
     }
@@ -94,5 +98,5 @@ public class Enemy : MonoBehaviour, IEnemy
         public float speed = 1f;
     }
 
-    public class Factory : PlaceholderFactory<Enemy> {}
+    public class Factory : PlaceholderFactory<Enemy, float, Enemy> {}
 }

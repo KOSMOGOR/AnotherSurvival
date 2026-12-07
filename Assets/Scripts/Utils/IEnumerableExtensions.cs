@@ -5,6 +5,8 @@ using Random = UnityEngine.Random;
 
 public static class IEnumerableExtensions
 {
+    public static T RandomSelect<T>(this IEnumerable<T> values) => values.ElementAt(Random.Range(0, values.Count()));
+
     public static T RandomSelectWeight<T>(this IEnumerable<T> values, Func<T, float> weightFunc)
     {
         float[] weights = values.Select(value => weightFunc.Invoke(value)).ToArray();

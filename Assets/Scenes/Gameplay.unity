@@ -149,6 +149,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DebugWeapons
   weapons: []
+  items: []
 --- !u!4 &99484380
 Transform:
   m_ObjectHideFlags: 0
@@ -174,7 +175,7 @@ GameObject:
   m_Component:
   - component: {fileID: 113726873}
   - component: {fileID: 113726871}
-  - component: {fileID: 113726876}
+  - component: {fileID: 113726878}
   - component: {fileID: 113726875}
   - component: {fileID: 113726877}
   - component: {fileID: 113726870}
@@ -246,7 +247,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!4 &113726873
 Transform:
   m_ObjectHideFlags: 0
@@ -284,8 +285,20 @@ MonoBehaviour:
   _installerPrefabs: []
   _autoRun: 1
   _kernel: {fileID: 0}
---- !u!70 &113726876
-CapsuleCollider2D:
+--- !u!114 &113726877
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 113726867}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7d4d6cb0ba617349ae9fb93263c193c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerFacade
+--- !u!58 &113726878
+CircleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -319,20 +332,7 @@ CapsuleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Size: {x: 1, y: 2}
-  m_Direction: 0
---- !u!114 &113726877
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 113726867}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b7d4d6cb0ba617349ae9fb93263c193c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerFacade
+  m_Radius: 0.5
 --- !u!1 &392979241
 GameObject:
   m_ObjectHideFlags: 0
@@ -641,7 +641,7 @@ MonoBehaviour:
   m_Intensity: 1
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 00000000a93577c4
+  m_ApplyToSortingLayers: 00000000e326e64ba93577c4
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
@@ -718,9 +718,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
   maxEnemies: 10
-  enemySpawn:
-    <MaxTime>k__BackingField: 0.3
-    <CanOvercount>k__BackingField: 0
   enemySpawnIndent: 1
 --- !u!4 &776090355
 Transform:
@@ -769,7 +766,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameInstaller
   enemySettings:
     speed: 1
-  enemyPrefab: {fileID: 2488060675817886249, guid: 595fd310c131f484c8b984e9d5cdce4c, type: 3}
   xpItemPrefab: {fileID: 4623844125780595533, guid: b4415ccc7610f9d4cac3360527024439, type: 3}
 --- !u!114 &810795320
 MonoBehaviour:

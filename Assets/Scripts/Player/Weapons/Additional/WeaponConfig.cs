@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using AYellowpaper.SerializedCollections;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "WeaponConfig", menuName = "AnotherSurvival/Weapons/WeaponConfig", order = -100)]
+[CreateAssetMenu(fileName = "WeaponConfig", menuName = "AnotherSurvival/Weapons/WeaponConfig", order = -200)]
 public class WeaponConfig : ScriptableObject
 {
     [field: SerializeField] public string Id { get; private set; }

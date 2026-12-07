@@ -5,7 +5,7 @@ public abstract class BaseGameState : IGameState
 {
     [Inject] readonly ISceneSwitchManager _sceneSwitchManager;
 
-    protected virtual string SceneName => string.Empty;
+    public virtual string SceneName => string.Empty;
     protected bool entering = false;
 
     public async UniTask EnterAsync()
