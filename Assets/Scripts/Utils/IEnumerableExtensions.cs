@@ -5,7 +5,12 @@ using Random = UnityEngine.Random;
 
 public static class IEnumerableExtensions
 {
-    public static T RandomSelect<T>(this IEnumerable<T> values) => values.ElementAt(Random.Range(0, values.Count()));
+    public static T RandomSelect<T>(this IEnumerable<T> values)
+    {
+        int len = values.Count();
+        if (len == 0) return default;
+        return values.ElementAt(Random.Range(0, values.Count()));
+    }
 
     public static T RandomSelectWeight<T>(this IEnumerable<T> values, Func<T, float> weightFunc)
     {

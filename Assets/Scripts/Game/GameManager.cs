@@ -5,17 +5,27 @@ public class GameManager : MonoBehaviour
 {
     [Inject] readonly InputManager _inputManager;
     [Inject] readonly PlayerFacade _playerFacade;
-    EnemySpawner _enemySpawner;
+    [Inject] readonly EnemySpawner _enemySpawner;
+    [Inject] readonly MiniGamesManager _miniGamesManager;
 
-    [Inject]
-    public void Construct(EnemySpawner enemySpawner)
+    void Start()
     {
-        _enemySpawner = enemySpawner;
+        _playerFacade.Player.OnNewLevel += OnNewLevel;
         _enemySpawner.SetRunning(true);
+    }
+
+    void OnDestroy()
+    {
+        _playerFacade.Player.OnNewLevel -= OnNewLevel;
     }
 
     void Update()
     {
         _playerFacade.ProvideInput(_inputManager.InputInfo);
+    }
+
+    void OnNewLevel()
+    {
+        _miniGamesManager.StartNewMiniGame();
     }
 }

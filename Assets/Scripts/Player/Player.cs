@@ -20,6 +20,7 @@ public class Player : MonoBehaviour, IDamageable
     public event Action OnNewLevel;
 
     public PlayerStats PlayerStats { get; private set; }
+    public float XpForCurrentLevel => CurrentLevel * 100f;
 
     [Inject]
     public void Construct(PlayerStats playerStats)
@@ -61,7 +62,7 @@ public class Player : MonoBehaviour, IDamageable
 
     void CheckForNewLevel()
     {
-        float xpForCurrentLevel = CurrentLevel * 100f;
+        float xpForCurrentLevel = XpForCurrentLevel;
         if (CurrentXp >= xpForCurrentLevel)
         {
             CurrentLevel += 1;

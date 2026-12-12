@@ -21,6 +21,10 @@ public class PlayerFacade : MonoBehaviour
     public Vector2 Position => Player.Position;
     public Vector2 Forward => PlayerMovement.Forward;
 
+    public int CurrentLevel => Player.CurrentLevel;
+    public float CurrentXp => Player.CurrentXp;
+    public float XpForCurrentLevel => Player.XpForCurrentLevel;
+
     public void AddOrUpgradeWeapon(WeaponInfo weaponInfo)
     {
         if (!PlayerWeapons.HasWeapon(weaponInfo)) PlayerWeapons.AddWeapon(weaponInfo);

@@ -6,6 +6,7 @@ public class GameplayInstaller : MonoInstaller
     [SerializeField] Enemy.EnemySettings enemySettings;
     // [SerializeField] Enemy enemyPrefab;
     [SerializeField] XpItem xpItemPrefab;
+    [SerializeField] Transform miniGamesRoot;
 
     public override void InstallBindings()
     {
@@ -16,8 +17,12 @@ public class GameplayInstaller : MonoInstaller
     void InstallGame()
     {
         Container.Bind<GameManager>().FromComponentInHierarchy().AsSingle();
+        Container.Bind<MiniGamesManager>().FromComponentInHierarchy().AsSingle();
         Container.Bind<GameCamera>().FromComponentInHierarchy().AsSingle();
+
         Container.Bind<GameConfig>().FromNewScriptableObjectResource("GameConfig").AsSingle();
+
+        Container.BindFactory<MiniGameInfo, IMiniGame, MiniGame.Factory>().FromMethod((container, miniGameInfo) => container.InstantiatePrefabForComponent<MiniGame>(miniGameInfo.miniGamePrefab, miniGamesRoot));
     }
 
     void InstallEnemies()
