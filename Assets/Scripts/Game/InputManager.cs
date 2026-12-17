@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -38,13 +39,13 @@ public class InputManager : MonoBehaviour
         return PlayerInputInfo.Zero;
     }
 
-    public void SwitchToGame() => SetActionScheme("Player");
+    public void SwitchToGame() => SetActionScheme("Player", "UI");
     public void SwitchToUI() => SetActionScheme("UI");
 
-    void SetActionScheme(string mapName)
+    void SetActionScheme(params string[] mapNames)
     {
         foreach (InputActionMap map in inputActions.actionMaps)
-            if (map.name == mapName) map.Enable();
+            if (mapNames.Contains(map.name)) map.Enable();
             else map.Disable();
     }
 

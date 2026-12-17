@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using Zenject;
 
 public interface IMiniGame
 {
@@ -15,4 +16,6 @@ public interface IMiniGame
 
     void ShowAndStart();
     void Remove();
+
+    public class Factory : PlaceholderFactory<MiniGameInfo, IMiniGame> {}
 }

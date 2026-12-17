@@ -18,8 +18,8 @@ public abstract class MiniGame : MonoBehaviour, IMiniGame
     public virtual Vector2 Size => new(RectTransform.rect.width, RectTransform.rect.height);
     public Vector2 Position
     {
-        get { return RectTransform.position; }
-        set { RectTransform.position = value; }
+        get { return RectTransform.anchoredPosition; }
+        set { RectTransform.anchoredPosition = value; }
     }
 
     public event Action<bool> OnCompleted;
@@ -66,6 +66,4 @@ public abstract class MiniGame : MonoBehaviour, IMiniGame
     public void Remove() => Destroy(gameObject);
 
     protected virtual void OnMiniGameUpdate() {}
-
-    public class Factory : PlaceholderFactory<MiniGameInfo, IMiniGame> {}
 }

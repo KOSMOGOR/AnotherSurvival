@@ -12,6 +12,20 @@ public static class IEnumerableExtensions
         return values.ElementAt(Random.Range(0, values.Count()));
     }
 
+    public static IEnumerable<T> RandomSelectMultiple<T>(this IEnumerable<T> values, int count)
+    {
+        if (count <= 0) yield break;
+        int len = values.Count();
+        if (len == 0 || count > len) yield break;
+        List<T> valuesCopy = values.ToList();
+        for (int i = 0; i < count; i++)
+        {
+            T randomElem = valuesCopy.RandomSelect();
+            valuesCopy.Remove(randomElem);
+            yield return randomElem;
+        }
+    }
+
     public static T RandomSelectWeight<T>(this IEnumerable<T> values, Func<T, float> weightFunc)
     {
         float[] weights = values.Select(value => weightFunc.Invoke(value)).ToArray();

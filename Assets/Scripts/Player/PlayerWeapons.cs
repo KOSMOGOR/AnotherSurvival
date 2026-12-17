@@ -13,11 +13,14 @@ public class PlayerWeapons : MonoBehaviour
     readonly Dictionary<WeaponInfo, WeaponRuntimeInfo> weaponRuntimeInfos = new();
     public IEnumerable<WeaponRuntimeInfo> WeaponRuntimeInfos { get { foreach (WeaponRuntimeInfo wri in weaponRuntimeInfos.Values) yield return wri; } }
     readonly Dictionary<Item, ItemRuntimeInfo> itemRuntimeInfos = new();
+    public IEnumerable<ItemRuntimeInfo> ItemRuntimeInfos { get { foreach (ItemRuntimeInfo iri in itemRuntimeInfos.Values) yield return iri; } }
 
     void FixedUpdate()
     {
         foreach (WeaponRuntimeInfo wri in weaponRuntimeInfos.Values) wri.weaponInstance.OnUpdate(Time.fixedDeltaTime);
     }
+
+    public WeaponRuntimeInfo GetWeapon(WeaponInfo weaponInfo) => weaponRuntimeInfos[weaponInfo];
 
     public bool HasWeapon(WeaponInfo weaponInfo) => weaponRuntimeInfos.ContainsKey(weaponInfo);
 
@@ -27,7 +30,7 @@ public class PlayerWeapons : MonoBehaviour
         weapon.transform.SetParent(transform);
         weaponRuntimeInfos.Add(weaponInfo, new()
         {
-            // weaponInfo = weaponInfo,
+            weaponInfo = weaponInfo,
             weaponInstance = weapon,
             level = 1
         });
@@ -38,11 +41,17 @@ public class PlayerWeapons : MonoBehaviour
         if (weaponRuntimeInfos.TryGetValue(weaponInfo, out WeaponRuntimeInfo wri) && wri.level < weaponInfo.weaponConfig.MaxLevel) wri.level += 1;
     }
 
+    public ItemRuntimeInfo GetItem(Item item) => itemRuntimeInfos[item];
+
     public bool HasItem(Item item) => itemRuntimeInfos.ContainsKey(item);
 
     public void AddItem(Item item)
     {
-        itemRuntimeInfos.Add(item, new() { level = 1 });
+        itemRuntimeInfos.Add(item, new()
+        {
+            item = item,
+            level = 1
+        });
         EvaluateHealthStats();
     }
 
@@ -102,14 +111,14 @@ public class PlayerWeapons : MonoBehaviour
 
     public class WeaponRuntimeInfo
     {
-        // public WeaponInfo weaponInfo;
+        public WeaponInfo weaponInfo;
         public BaseWeapon weaponInstance;
         public int level;
     }
 
-    class ItemRuntimeInfo
+    public class ItemRuntimeInfo
     {
-        // public Item item;
+        public Item item;
         public int level;
     }
 }

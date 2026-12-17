@@ -13,7 +13,8 @@ public static class VectorRectExtensions
     public static Rect Add(this Rect rect, Vector2? position = null, Vector2? size = null) =>
         new(rect.position + position ?? Vector2.zero, rect.size + size ?? Vector2.zero);
 
-    public static Vector2 GetRandomPointInside(this Rect rect) => new(rect.x + Random.Range(0, rect.width), rect.y + Random.Range(0, rect.height));
+    public static Vector2 GetRandomPointInside(this Rect rect) => new(Random.Range(rect.xMin, rect.xMax), Random.Range(rect.yMin, rect.yMax));
+    public static Vector2 GetRandomPointInsideLocal(this Rect rect) => new(Random.Range(0, rect.width), Random.Range(0, rect.height));
 
     public static float Area(this Rect rect) => Mathf.Abs(rect.width * rect.height);
 

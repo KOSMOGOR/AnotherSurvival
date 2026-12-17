@@ -7,7 +7,7 @@ public class MiniGamesManager : MonoBehaviour
 {
     readonly List<IMiniGame> miniGames = new();
 
-    [Inject] readonly MiniGame.Factory _miniGameFactory;
+    [Inject] readonly IMiniGame.Factory _miniGameFactory;
     RectTransform rectTransform;
 
     MiniGameInfo[] possibleMiniGames;
@@ -18,9 +18,9 @@ public class MiniGamesManager : MonoBehaviour
         possibleMiniGames = Resources.LoadAll<MiniGameInfo>("MiniGames");
     }
 
-    public void StartNewMiniGame() => StartNewMiniGame(possibleMiniGames.RandomSelect());
+    public IMiniGame StartNewMiniGame() => StartNewMiniGame(possibleMiniGames.RandomSelect());
 
-    public void StartNewMiniGame(MiniGameInfo miniGameInfo)
+    public IMiniGame StartNewMiniGame(MiniGameInfo miniGameInfo)
     {
         IMiniGame miniGame = _miniGameFactory.Create(miniGameInfo);
         miniGame.Position = GetRandomMiniGamePosition(miniGame.Size);
@@ -28,10 +28,11 @@ public class MiniGamesManager : MonoBehaviour
         miniGames.Add(miniGame);
         miniGame.OnCompleted += isSuccessful => Debug.Log($"{(isSuccessful ? "Mini game completed" : "Mini game failed")}");
         miniGame.ShowAndStart();
+        return miniGame;
     }
 
     Vector2 GetRandomMiniGamePosition(Vector2 size)
     {
-        return rectTransform.rect.Add(size: -size).GetRandomPointInside();
+        return rectTransform.rect.Add(size: -size).GetRandomPointInsideLocal();
     }
 }

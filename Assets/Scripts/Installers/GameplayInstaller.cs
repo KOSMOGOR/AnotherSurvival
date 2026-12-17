@@ -4,9 +4,9 @@ using Zenject;
 public class GameplayInstaller : MonoInstaller
 {
     [SerializeField] Enemy.EnemySettings enemySettings;
-    // [SerializeField] Enemy enemyPrefab;
     [SerializeField] XpItem xpItemPrefab;
     [SerializeField] Transform miniGamesRoot;
+    [SerializeField] UpgradeChoice upgradeChoicePrefab;
 
     public override void InstallBindings()
     {
@@ -22,7 +22,12 @@ public class GameplayInstaller : MonoInstaller
 
         Container.Bind<GameConfig>().FromNewScriptableObjectResource("GameConfig").AsSingle();
 
-        Container.BindFactory<MiniGameInfo, IMiniGame, MiniGame.Factory>().FromMethod((container, miniGameInfo) => container.InstantiatePrefabForComponent<MiniGame>(miniGameInfo.miniGamePrefab, miniGamesRoot));
+        Container.BindFactory<MiniGameInfo, IMiniGame, IMiniGame.Factory>()
+            .FromMethod((container, miniGameInfo) => container.InstantiatePrefabForComponent<MiniGame>(miniGameInfo.miniGamePrefab, miniGamesRoot));
+
+        Container.Bind<UpgradeChoiceManager>().FromComponentInHierarchy().AsSingle();
+        Container.BindFactory<IUpgradeChoice, IUpgradeChoice.Factory>().FromComponentInNewPrefab(upgradeChoicePrefab);
+        Container.Bind<IUpgradeChoice>().FromComponentInParents().WhenInjectedInto<UpgradeChoicePresenter>();
     }
 
     void InstallEnemies()
@@ -35,7 +40,8 @@ public class GameplayInstaller : MonoInstaller
         Container.Bind<IEnemy>().FromComponentInParents().WhenInjectedInto<EnemyPresenter>();
 
         Container.Bind<EnemySpawner>().FromComponentInHierarchy().AsSingle();
-        Container.BindFactory<Enemy, float, Enemy, Enemy.Factory>().FromMethod((container, enemyPrefab, gameTime) => container.InstantiatePrefabForComponent<Enemy>(enemyPrefab, new object[] { gameTime }));
+        Container.BindFactory<Enemy, float, Enemy, Enemy.Factory>()
+            .FromMethod((container, enemyPrefab, gameTime) => container.InstantiatePrefabForComponent<Enemy>(enemyPrefab, new object[] { gameTime }));
 
         Container.BindFactory<float, XpItem, XpItem.Factory>().FromComponentInNewPrefab(xpItemPrefab);
     }
