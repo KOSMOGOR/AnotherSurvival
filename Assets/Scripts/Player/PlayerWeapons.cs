@@ -20,7 +20,7 @@ public class PlayerWeapons : MonoBehaviour
         foreach (WeaponRuntimeInfo wri in weaponRuntimeInfos.Values) wri.weaponInstance.OnUpdate(Time.fixedDeltaTime);
     }
 
-    public WeaponRuntimeInfo GetWeapon(WeaponInfo weaponInfo) => weaponRuntimeInfos[weaponInfo];
+    public WeaponRuntimeInfo GetWeapon(WeaponInfo weaponInfo) => weaponRuntimeInfos.TryGetValue(weaponInfo, out WeaponRuntimeInfo wri) ? wri : null;
 
     public bool HasWeapon(WeaponInfo weaponInfo) => weaponRuntimeInfos.ContainsKey(weaponInfo);
 
@@ -41,7 +41,7 @@ public class PlayerWeapons : MonoBehaviour
         if (weaponRuntimeInfos.TryGetValue(weaponInfo, out WeaponRuntimeInfo wri) && wri.level < weaponInfo.weaponConfig.MaxLevel) wri.level += 1;
     }
 
-    public ItemRuntimeInfo GetItem(Item item) => itemRuntimeInfos[item];
+    public ItemRuntimeInfo GetItem(Item item) => itemRuntimeInfos.TryGetValue(item, out ItemRuntimeInfo iri) ? iri : null;
 
     public bool HasItem(Item item) => itemRuntimeInfos.ContainsKey(item);
 
